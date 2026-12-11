@@ -1,16 +1,11 @@
 """Skyloom Weather — small Flask backend for the browser interface."""
 from collections import defaultdict
 from datetime import datetime, timezone, timedelta
-
 import requests
 from flask import Flask, jsonify, render_template, request
-
 from config import API_KEY, REQUEST_TIMEOUT
-
 app = Flask(__name__)
 BASE = "https://api.openweathermap.org/data/2.5"
-
-
 def api_get(endpoint, **params):
     if not API_KEY or API_KEY == "your_api_key_here":
         raise ValueError("Your OpenWeatherMap API key is missing. Add it to the .env file.")
@@ -28,19 +23,14 @@ def api_get(endpoint, **params):
     if not response.ok:
         raise ValueError("The weather service is temporarily unavailable. Please try again.")
     return response.json()
-
-
 def clock_time(timestamp, timezone_offset):
     local = datetime.fromtimestamp(timestamp, timezone.utc) + timedelta(seconds=timezone_offset)
     return local.strftime("%I:%M %p").lstrip("0")
-
-
 def build_forecast(items, timezone_offset, units):
     grouped = defaultdict(list)
     for item in items:
         local_date = (datetime.fromtimestamp(item["dt"], timezone.utc) + timedelta(seconds=timezone_offset)).date()
         grouped[local_date].append(item)
-
     days = []
     for day, entries in sorted(grouped.items())[:5]:
         low = min(entry["main"]["temp_min"] for entry in entries)
@@ -59,13 +49,9 @@ def build_forecast(items, timezone_offset, units):
             "pop": round(max((entry.get("pop", 0) for entry in entries), default=0) * 100),
         })
     return days
-
-
 @app.get("/")
 def home():
     return render_template("index.html")
-
-
 @app.get("/api/weather")
 def weather():
     city = request.args.get("city", "").strip()
@@ -108,7 +94,5 @@ def weather():
         return jsonify(payload)
     except (ValueError, KeyError, TypeError) as error:
         return jsonify({"error": str(error)}), 400
-
-
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
