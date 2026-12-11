@@ -23,7 +23,6 @@
         </div>
       </div>
     </header>
-
     <section class="intro-row">
       <div><p class="eyebrow">YOUR WINDOW TO THE SKY</p><h1>Weather has a <em>mood.</em></h1><p class="intro-copy">A little closer to what’s happening outside.</p></div>
       <div class="search-area">
@@ -35,9 +34,7 @@
         <div class="recent-wrap"><span class="recent-label">RECENT</span><select id="recent-cities" aria-label="Recently searched cities"><option value="">No recent cities yet</option></select></div>
       </div>
     </section>
-
     <div id="status" class="status" role="status" aria-live="polite">Search for a city to bring its sky into view.</div>
-
     <section class="hero-card" aria-label="Current weather">
       <div class="hero-grain"></div><div class="hero-orb"></div><div class="hero-lines"></div>
       <div class="hero-content">
@@ -50,7 +47,6 @@
       </div>
       <div class="hero-side-note">SKYLOOM WEATHER SERVICE <span>01 — 05</span></div>
     </section>
-
     <section class="details-section">
       <div class="section-heading"><div><p class="eyebrow">THE SMALL DETAILS</p><h2>Under the surface<span>.</span></h2></div><p class="section-aside">A few things shaping today’s atmosphere.</p></div>
       <div class="details-grid">
@@ -62,12 +58,10 @@
         <article class="detail-card"><div class="detail-top"><span>CLOUD COVER</span><span class="detail-icon">☁</span></div><strong id="clouds">—</strong><small>Sky coverage</small></article>
       </div>
     </section>
-
     <section class="forecast-section">
       <div class="section-heading"><div><p class="eyebrow">AHEAD OF THE MOMENT</p><h2>The next five days<span>.</span></h2></div><p class="section-aside">A small preview of what’s on its way.</p></div>
       <div class="forecast-panel" id="forecast-list"><div class="forecast-empty">Your five-day outlook will appear here after a city search.</div></div>
     </section>
-
     <section class="sun-section">
       <div class="section-heading"><div><p class="eyebrow">THE DAILY RHYTHM</p><h2>Where the light goes<span>.</span></h2></div><p class="section-aside">The day’s first and final light.</p></div>
       <div class="sun-panel">
@@ -76,7 +70,6 @@
         <div class="sun-time sunset-time"><span class="sun-symbol sunset">↘</span><div><small>LAST LIGHT</small><strong id="sunset">—</strong><span>Sunset</span></div></div>
       </div>
     </section>
-
     <footer><span class="footer-brand">skyloom<span class="brand-dot">.</span></span><span>Made for the curious, not just the forecast.</span><span>DATA BY OPENWEATHER</span></footer>
   </main>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
