@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101923">
+  <title>Skyloom — Weather, with atmosphere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="weather-clear">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Skyloom home"><span class="brand-mark"><i></i><i></i><i></i></span><span>skyloom<span class="brand-dot">.</span></span></a>
+      <div class="topbar-right">
+        <span class="live-indicator"><span></span> LIVE CONDITIONS</span>
+        <div class="unit-switch" aria-label="Temperature unit">
+          <button class="unit-button active" data-unit="metric" aria-pressed="true">°C</button>
+          <button class="unit-button" data-unit="imperial" aria-pressed="false">°F</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro-row">
+      <div><p class="eyebrow">YOUR WINDOW TO THE SKY</p><h1>Weather has a <em>mood.</em></h1><p class="intro-copy">A little closer to what’s happening outside.</p></div>
+      <div class="search-area">
+        <form id="search-form" class="search-form" autocomplete="off">
+          <span class="search-symbol">⌕</span>
+          <input id="city-input" type="text" placeholder="Find a city…" aria-label="Search city" required>
+          <button type="submit" id="search-button">Explore <span>↗</span></button>
+        </form>
+        <div class="recent-wrap"><span class="recent-label">RECENT</span><select id="recent-cities" aria-label="Recently searched cities"><option value="">No recent cities yet</option></select></div>
+      </div>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite">Search for a city to bring its sky into view.</div>
+
+    <section class="hero-card" aria-label="Current weather">
+      <div class="hero-grain"></div><div class="hero-orb"></div><div class="hero-lines"></div>
+      <div class="hero-content">
+        <div class="hero-meta"><span class="location-pin">⌖</span><span id="location">WAITING FOR A PLACE</span><span class="meta-divider">/</span><span id="local-date">—</span></div>
+        <div class="hero-main">
+          <div class="hero-reading"><div class="temperature"><span id="temperature">--</span><span id="temp-unit">°C</span></div><div class="condition-line"><span id="condition">A sky yet to be discovered</span><span class="condition-dot"></span><span id="description">Search above to begin</span></div><div class="feels-line">FEELS LIKE <strong id="feels-like">—</strong></div></div>
+          <div class="weather-art" id="weather-art" aria-hidden="true"><div class="sun-core"></div><div class="sun-halo"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div><div class="rain-streaks"><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="hero-footer"><div class="hero-highlow"><span>DAY RANGE</span><strong><b id="high">—</b><i>/</i><b id="low">—</b></strong></div><div class="hero-updated">LAST OBSERVED <strong id="updated">—</strong></div><div class="hero-index">ATMOSPHERE INDEX <strong id="atmosphere">—</strong></div></div>
+      </div>
+      <div class="hero-side-note">SKYLOOM WEATHER SERVICE <span>01 — 05</span></div>
+    </section>
+
+    <section class="details-section">
+      <div class="section-heading"><div><p class="eyebrow">THE SMALL DETAILS</p><h2>Under the surface<span>.</span></h2></div><p class="section-aside">A few things shaping today’s atmosphere.</p></div>
+      <div class="details-grid">
+        <article class="detail-card"><div class="detail-top"><span>THERMAL FEEL</span><span class="detail-icon">≈</span></div><strong id="detail-feels">—</strong><small>Feels like outside</small></article>
+        <article class="detail-card"><div class="detail-top"><span>HUMIDITY</span><span class="detail-icon">◌</span></div><strong id="humidity">—</strong><small>Air moisture</small></article>
+        <article class="detail-card"><div class="detail-top"><span>WIND FLOW</span><span class="detail-icon">↗</span></div><strong id="wind">—</strong><small id="wind-unit">Moving air</small></article>
+        <article class="detail-card"><div class="detail-top"><span>VISIBILITY</span><span class="detail-icon">◎</span></div><strong id="visibility">—</strong><small>Distance through the air</small></article>
+        <article class="detail-card"><div class="detail-top"><span>PRESSURE</span><span class="detail-icon">⌁</span></div><strong id="pressure">—</strong><small>Atmospheric pressure</small></article>
+        <article class="detail-card"><div class="detail-top"><span>CLOUD COVER</span><span class="detail-icon">☁</span></div><strong id="clouds">—</strong><small>Sky coverage</small></article>
+      </div>
+    </section>
+
+    <section class="forecast-section">
+      <div class="section-heading"><div><p class="eyebrow">AHEAD OF THE MOMENT</p><h2>The next five days<span>.</span></h2></div><p class="section-aside">A small preview of what’s on its way.</p></div>
+      <div class="forecast-panel" id="forecast-list"><div class="forecast-empty">Your five-day outlook will appear here after a city search.</div></div>
+    </section>
+
+    <section class="sun-section">
+      <div class="section-heading"><div><p class="eyebrow">THE DAILY RHYTHM</p><h2>Where the light goes<span>.</span></h2></div><p class="section-aside">The day’s first and final light.</p></div>
+      <div class="sun-panel">
+        <div class="sun-time"><span class="sun-symbol sunrise">↗</span><div><small>FIRST LIGHT</small><strong id="sunrise">—</strong><span>Sunrise</span></div></div>
+        <div class="sun-arc"><div class="arc-track"></div><div class="arc-sun"></div><div class="arc-horizon"></div><div class="arc-caption"><span>DAWN</span><span>DUSK</span></div></div>
+        <div class="sun-time sunset-time"><span class="sun-symbol sunset">↘</span><div><small>LAST LIGHT</small><strong id="sunset">—</strong><span>Sunset</span></div></div>
+      </div>
+    </section>
+
+    <footer><span class="footer-brand">skyloom<span class="brand-dot">.</span></span><span>Made for the curious, not just the forecast.</span><span>DATA BY OPENWEATHER</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
