@@ -8,7 +8,6 @@ let selectedUnits = 'metric';
 let activeCity = '';
 let latestWeather = null;
 const RECENT_KEY = 'skyloom-recent-cities';
-
 const iconEmoji = (code, condition) => {
   const id = Number.parseInt(code || '800', 10);
   if (id >= 200 && id < 300) return '⛈';
@@ -19,23 +18,19 @@ const iconEmoji = (code, condition) => {
   if (id <= 802) return '⛅';
   return '☁';
 };
-
 function setStatus(message, isError = false) {
   statusBox.textContent = message;
   statusBox.classList.toggle('error', isError);
 }
-
 function getRecentCities() {
   try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); }
   catch { return []; }
 }
-
 function saveRecentCity(city) {
   const cities = [city, ...getRecentCities().filter(item => item.toLowerCase() !== city.toLowerCase())].slice(0, 6);
   localStorage.setItem(RECENT_KEY, JSON.stringify(cities));
   renderRecentCities();
 }
-
 function renderRecentCities() {
   const cities = getRecentCities();
   recentSelect.innerHTML = '';
@@ -50,7 +45,6 @@ function renderRecentCities() {
     recentSelect.append(option);
   });
 }
-
 function weatherMood(condition, icon) {
   const text = `${condition || ''} ${icon || ''}`.toLowerCase();
   document.body.classList.remove('weather-clear', 'weather-rain', 'weather-clouds', 'weather-snow', 'weather-storm');
@@ -61,7 +55,6 @@ function weatherMood(condition, icon) {
   else if (/cloud|mist|fog|haze|smoke|dust/.test(text)) mood = 'weather-clouds';
   document.body.classList.add(mood);
 }
-
 function renderForecast(days, unit) {
   const container = $('#forecast-list');
   container.innerHTML = '';
@@ -82,7 +75,6 @@ function renderForecast(days, unit) {
     container.append(article);
   });
 }
-
 function displayWeather(data) {
   latestWeather = data;
   const current = data.current;
@@ -115,7 +107,6 @@ function displayWeather(data) {
   renderForecast(data.forecast, unit);
   setStatus(`Weather found for ${data.location.city}. The sky is looking ${current.description.toLowerCase()}.`);
 }
-
 async function searchCity(city) {
   const cleanCity = city.trim();
   if (!cleanCity) { setStatus('Type a city name first.', true); return; }
@@ -137,7 +128,6 @@ async function searchCity(city) {
     searchButton.innerHTML = 'Explore <span>↗</span>';
   }
 }
-
 form.addEventListener('submit', event => {
   event.preventDefault();
   searchCity(cityInput.value);
@@ -157,7 +147,5 @@ document.querySelectorAll('.unit-button').forEach(button => {
     if (activeCity) searchCity(activeCity);
   });
 });
-
 renderRecentCities();
-// Start with a useful example so the dashboard isn't empty on first launch.
 searchCity('Kathmandu');
